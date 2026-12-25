@@ -9,21 +9,26 @@ description: "A spatial-statistics and interactive-mapping case study of estimat
 nav: work
 body_class: case-page
 ---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
+<style>
+.case-section > * { min-width: 0; }
+@media (max-width: 980px) { .case-section { grid-template-columns: minmax(0, 1fr); } }
+</style>
 
 <header class="case-hero">
   <div class="shell">
-    <p class="eyebrow">STAT 4845 · Individual case study · 2024</p>
-    <h1>From 331,423 analyzed records to a focused interactive preview.</h1>
-    <p class="case-intro">A New Haven case study combining exploratory spatial data analysis with a browser preview of 16,379 filtered central-city polygons.</p>
+    <p class="eyebrow">Spatial analysis · Individual study</p>
+    <h1>Mapping 331,423 estimates of building height.</h1>
+    <p class="case-intro">I tested how building heights cluster across New Haven and built a smaller interactive map of 16,379 central-city polygons for the browser.</p>
     <div class="case-actions">
-      <a class="button" href="{{ '/_pages/New_Haven_Interactive_Map_Sample.html' | relative_url }}" target="_blank" rel="noopener noreferrer">Open interactive preview <span aria-hidden="true">↗</span></a>
-      <a class="button secondary" href="https://doi.org/10.5281/zenodo.11156602" target="_blank" rel="noopener noreferrer">UT-GLOBUS dataset <span aria-hidden="true">↗</span></a>
+      <a class="button" href="{{ '/_pages/New_Haven_Interactive_Map_Sample.html' | relative_url }}" target="_blank" rel="noopener noreferrer">Open interactive preview <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
+      <a class="button secondary" href="https://doi.org/10.5281/zenodo.11156602" target="_blank" rel="noopener noreferrer">UT-GLOBUS dataset <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
     </div>
     <div class="case-meta-grid">
       <div class="case-meta"><span>Role</span><strong>Author &amp; analyst</strong></div>
       <div class="case-meta"><span>Methods</span><strong>Moran’s I · LISA · spatial lag</strong></div>
       <div class="case-meta"><span>Tools</span><strong>Python · PySAL · Plotly</strong></div>
-      <div class="case-meta"><span>Context</span><strong>UConn STAT 4845</strong></div>
+      <div class="case-meta"><span>Context</span><strong>UConn<br>STAT 4845 (2024)</strong></div>
     </div>
   </div>
 </header>
@@ -84,7 +89,7 @@ figure = px.choropleth_mapbox(
     <div><p class="eyebrow">04 · Boundaries</p><h2>Estimated height is not ground truth.</h2></div>
     <div class="case-copy">
       <p>UT-GLOBUS is intended for urban modeling and should not be interpreted as surveyed building-level truth. Individual estimates may contain meaningful error, so this case study focuses on exploratory patterns and visualization rather than property-level claims.</p>
-      <p>The preview retains only project-relevant attributes and does not include personal data. The official <a href="https://doi.org/10.5281/zenodo.11156602" target="_blank" rel="noopener noreferrer">UT-GLOBUS record</a> identifies Kamath et al. as the creators and licenses the dataset under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. The upstream software repository is GPL-3.0; this site does not redistribute its source code.</p>
+      <p>The preview retains only project-relevant attributes and does not include personal data. The official <a href="https://doi.org/10.5281/zenodo.11156602" target="_blank" rel="noopener noreferrer">UT-GLOBUS record<span class="sr"> (opens in a new tab)</span></a> identifies Kamath et al. as the creators and licenses the dataset under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0<span class="sr"> (opens in a new tab)</span></a>. The upstream software repository is GPL-3.0; this site does not redistribute its source code.</p>
     </div>
   </section>
 </div>
@@ -95,7 +100,7 @@ figure = px.choropleth_mapbox(
       <p class="eyebrow">Explore</p>
       <h2>Open the interactive preview or return to the full project list.</h2>
       <div class="hero-actions">
-        <a class="button" href="{{ '/_pages/New_Haven_Interactive_Map_Sample.html' | relative_url }}" target="_blank" rel="noopener noreferrer">Interactive preview <span aria-hidden="true">↗</span></a>
+        <a class="button" href="{{ '/_pages/New_Haven_Interactive_Map_Sample.html' | relative_url }}" target="_blank" rel="noopener noreferrer">Interactive preview <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
         <a class="button secondary" href="{{ '/work/' | relative_url }}">All selected work</a>
       </div>
     </div>

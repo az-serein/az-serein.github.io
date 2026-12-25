@@ -5,6 +5,14 @@ permalink: /molly/
 description: "A small personal gallery for Molly."
 body_class: molly-page
 ---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
+<style>
+@media (max-width: 700px) {
+  .molly-page .is-enhanced .molly-stack__stage { width: min(500px, calc(100% - 58px)); }
+  .molly-page .is-enhanced .molly-card[data-position="1"] { transform: translate(13px, 13px) rotate(3deg) scale(.98); }
+  .molly-page .is-enhanced .molly-card[data-position="2"] { transform: translate(-13px, 23px) rotate(-3deg) scale(.96); }
+}
+</style>
 
 <header class="page-hero">
   <div class="shell">

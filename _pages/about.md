@@ -2,30 +2,46 @@
 layout: portfolio
 permalink: /
 title: ""
-description: "Xingye Zhang builds reliable AI agents, reproducible evaluations, and practical data systems."
+description: "Xingye Zhang · Applied AI Engineer · Agent Systems · Evaluation & Reliability. Research, product prototypes and software engineering."
 body_class: home
 ---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
 
 <section class="hero">
   <div class="shell hero-grid">
     <div>
-      <p class="eyebrow">AI agent systems · data science</p>
-      <h1>Reliable AI agents. <em>Useful</em> data systems.</h1>
-      <p class="hero-lede">I’m Xingye (Austin) Zhang, a Systems Engineering M.S. student at the University of Pennsylvania. I build and evaluate tool-using LLM agents, reproducible research pipelines, and data products grounded in evidence.</p>
+      <p class="eyebrow">Applied AI Engineer · Agent Systems</p>
+      <h1>I build and test <em>AI agents.</em></h1>
+      <p class="hero-lede">I’m Xingye (Austin) Zhang, a Systems Engineering master’s student at Penn. I co-developed a benchmark for agent recovery and designed approval controls for RolePilot.</p>
       <div class="hero-actions">
-        <a class="button" href="{{ '/work/' | relative_url }}">View selected work <span aria-hidden="true">↗</span></a>
-        <a class="button secondary" href="{{ '/resume/' | relative_url }}">Read my résumé</a>
+        <a class="button" href="{{ '/work/' | relative_url }}">Selected work <span aria-hidden="true">→</span></a>
+        <a class="button secondary" href="{{ '/work/agent-evaluation/#example' | relative_url }}">Compare three responses <span aria-hidden="true">→</span></a>
       </div>
-      <div class="signal-row" aria-label="Areas of focus">
-        <div class="signal"><strong>Agent reliability</strong><span>Intervention, recovery, evaluation</span></div>
-        <div class="signal"><strong>Applied data</strong><span>Geospatial, statistical, ML</span></div>
-        <div class="signal"><strong>Systems thinking</strong><span>Traceable, testable workflows</span></div>
+      <div class="resume-downloads">
+        <a class="text-link" href="{{ '/files/Applied-AI-Engineer.pdf' | relative_url }}" download="Applied-AI-Engineer.pdf"><span class="file-type" aria-hidden="true">PDF</span> <span>Résumé — Applied AI Engineer<span class="sr"> (PDF)</span></span></a>
       </div>
     </div>
-    <figure class="hero-portrait">
-      <img src="{{ '/assets/images/xingye-hero.jpg' | relative_url }}" alt="Xingye Zhang standing outdoors beside Molly" width="1600" height="1269">
-      <figcaption class="portrait-label">Xingye &amp; Molly · Philadelphia</figcaption>
+    <figure class="trace-sheet" aria-label="A blocked send can lead to asking, retrying or recovering">
+      <span class="sheet-key">Fig. 01 &nbsp; / &nbsp; Fictional trace</span>
+      <svg viewBox="0 0 330 198" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M21 99H92M122 99H140Q160 99 160 79V48Q160 25 183 25H206M122 99H206M140 99Q160 99 160 119V150Q160 173 183 173H206"/>
+        <circle cx="17" cy="99" r="9" fill="currentColor"/>
+        <g class="block"><circle cx="106" cy="99" r="15"/><path d="m95 110 22-22"/></g>
+        <g class="ask"><circle cx="210" cy="25" r="11"/><path d="M207 22a3.2 3.2 0 1 1 4.8 3l-1.8 2v1m0 1v2"/></g>
+        <g class="block"><circle cx="210" cy="99" r="11"/><path d="m202 107 16-16"/></g>
+        <g class="pass"><circle cx="210" cy="173" r="11"/><path d="m204 173 4 4 8-9"/></g>
+        <g stroke="none" fill="currentColor" font-size="15">
+          <text x="0" y="77">Send</text><text x="72" y="132">Blocked</text>
+          <text x="232" y="30">Ask</text><text x="232" y="104">Retry</text><text x="232" y="178">Recover</text>
+        </g>
+      </svg>
+      <figcaption class="sheet-foot">One block, three responses</figcaption>
     </figure>
+    <nav class="proof-line" aria-label="Selected contributions">
+      <a href="{{ '/work/agent-evaluation/#research' | relative_url }}"><small>Research</small><strong>2 studies <span aria-hidden="true">→</span></strong>Co-first author on agent evaluation</a>
+      <a href="{{ '/work/rolepilot/#approval' | relative_url }}"><small>Product</small><strong>RolePilot <span aria-hidden="true">→</span></strong>Product direction and approval design</a>
+      <a href="{{ '/work/#career-operations' | relative_url }}"><small>Extension</small><strong>Career-Ops <span aria-hidden="true">→</span></strong>My extension of santifer’s project</a>
+    </nav>
   </div>
 </section>
 
@@ -34,58 +50,59 @@ body_class: home
     <div class="section-head">
       <div>
         <p class="eyebrow">Selected work</p>
-        <h2>Systems that can explain themselves.</h2>
+        <h2>What can software check, and when should it ask a person?</h2>
       </div>
-      <p>I’m interested in work where rigor matters: agents that recover from blocked actions, maps that state their uncertainty, and workflows whose decisions can be traced back to evidence.</p>
+      <p>A blocked email, a revised draft and an ambiguous photo each put that boundary to the test.</p>
     </div>
 
     <div class="work-grid">
-      <article class="work-card featured map-card">
-        <img src="{{ '/assets/images/new-haven-map.jpg' | relative_url }}" alt="Interactive map of estimated building heights in central New Haven" width="1280" height="780">
-        <div class="card-copy">
-          <div class="card-kicker"><span>Geospatial case study</span><span class="card-number">01</span></div>
-          <div>
-            <h3>New Haven building-height spatial analysis</h3>
-            <p class="card-description">A 331,423-record spatial analysis with a focused interactive preview of 16,379 central New Haven polygons.</p>
-            <div class="card-meta"><span>GeoPandas</span><span>PySAL</span><span>Plotly</span><span>Quarto</span></div>
+      <article class="work-card featured">
+        <div>
+          <div class="card-kicker"><span>Agent evaluation · Research</span></div>
+          <h3>Agent recovery after a block</h3>
+          <p class="card-description">An agent that never sends an email can look perfectly safe. For SkillChainBench, I designed checks for safety, task completion and recovery, then evaluated five runtime-defense conditions across 300 execution traces.</p>
+          <div class="system-visual" aria-hidden="true">
+            <div class="system-node"><span>01 · Attempt</span><strong>Wrong draft</strong></div>
+            <div class="system-node"><span>02 · Intervention</span><strong>Send blocked</strong></div>
+            <div class="system-node"><span>03 · Recovery</span><strong>Ask or recover?</strong></div>
           </div>
         </div>
-        <a class="card-link" href="{{ '/work/new-haven-spatial-analysis/' | relative_url }}"><span>Open New Haven spatial analysis case study</span></a>
+        <p class="text-link">Explore agent evaluation →</p>
+        <a class="card-link" href="{{ '/work/agent-evaluation/' | relative_url }}"><span>Explore agent evaluation and compare three possible responses</span></a>
       </article>
 
       <article class="work-card side light">
         <div>
-          <div class="card-kicker"><span>Current research</span><span class="card-number">02</span></div>
-          <h3>Reliable tool-using agents</h3>
-          <p class="card-description">Evaluation design for runtime intervention, recoverable multi-step execution, leakage-aware traces, and closed-loop control.</p>
+          <div class="card-kicker"><span>AI product · Agent controls</span></div>
+          <h3>RolePilot</h3>
+          <p class="card-description">I guided AI-assisted development and directed reliability testing for an AI job-search toolkit. If a draft changes after you approve it, the revised draft needs a new decision.</p>
+          <div class="edit-sample"><span class="sheet-key">Fictional revision</span><br>I wrote a script <ins>and ran it weekly</ins> to flag missing rows.<br><span class="ask">? New approval required</span></div>
         </div>
-        <div class="card-meta"><span>Python</span><span>LLM APIs</span><span>Evaluation</span></div>
-        <a class="card-link" href="{{ '/work/#agent-systems' | relative_url }}"><span>Read about reliable agent systems work</span></a>
+        <p><strong>Try changing a draft →</strong></p>
+        <a class="card-link" href="{{ '/work/rolepilot/#approval' | relative_url }}"><span>Try the RolePilot approval example</span></a>
       </article>
 
       <article class="work-card">
         <div>
-          <div class="card-kicker"><span>Open-source extension</span><span class="card-number">03</span></div>
-          <h3>Evidence-governed career operations</h3>
-          <p class="card-description">A human-in-the-loop workflow that separates evidence, approval, opportunity state, and irreversible submission actions.</p>
-          <div class="system-visual" aria-hidden="true">
-            <div class="system-node"><span>01 · Evidence</span><strong>Verified inputs</strong></div>
-            <div class="system-node"><span>02 · Policy</span><strong>Explicit gates</strong></div>
-            <div class="system-node"><span>03 · Action</span><strong>Human approval</strong></div>
+          <div class="card-kicker"><span>Multimodal prototype</span></div>
+          <h3>What a photo leaves out</h3>
+          <p class="card-description">A photo shows the meal, not how much someone ate. I led product evaluation for a team prototype and guided the redesign of how people correct and confirm each item.</p>
+        </div>
+        <p class="text-link">See how a correction works →</p>
+        <a class="card-link" href="{{ '/work/#multimodal' | relative_url }}"><span>Explore the multimodal meal-logging prototype</span></a>
+      </article>
+
+      <article class="work-card map-card">
+        <img src="{{ '/assets/images/new-haven-map.jpg' | relative_url }}" alt="Interactive map of estimated building heights in central New Haven" width="1280" height="780">
+        <div class="card-copy">
+          <div class="card-kicker"><span>Data science · Course project</span></div>
+          <div>
+            <h3>New Haven building-height spatial analysis</h3>
+            <p class="card-description">I analyzed 331,423 estimated building heights and built an interactive preview of 16,379 polygons in central New Haven.</p>
+            <div class="card-meta"><span>GeoPandas</span><span>PySAL</span><span>Plotly</span><span>View map study →</span></div>
           </div>
         </div>
-        <div class="card-meta"><span>Node.js</span><span>Playwright</span><span>Workflow state</span></div>
-        <a class="card-link" href="{{ '/work/#career-operations' | relative_url }}"><span>Read about the career operations project</span></a>
-      </article>
-
-      <article class="work-card">
-        <div>
-          <div class="card-kicker"><span>Applied statistics</span><span class="card-number">04</span></div>
-          <h3>From public data to honest conclusions</h3>
-          <p class="card-description">Course analyses spanning NYC rodent inspections and NBA salary prediction—including useful negative results and clearly stated limitations.</p>
-        </div>
-        <div class="card-meta"><span>pandas</span><span>statsmodels</span><span>scikit-learn</span></div>
-        <a class="card-link" href="{{ '/work/#course-work' | relative_url }}"><span>View applied statistics projects</span></a>
+        <a class="card-link" href="{{ '/work/new-haven-spatial-analysis/' | relative_url }}"><span>Open New Haven spatial analysis case study</span></a>
       </article>
     </div>
   </div>
@@ -95,26 +112,26 @@ body_class: home
   <div class="shell">
     <div class="section-head">
       <div>
-        <p class="eyebrow">How I work</p>
-        <h2>Evidence first, then action.</h2>
+        <p class="eyebrow">In practice</p>
+        <h2>How I test a change.</h2>
       </div>
-      <p>Strong systems are not defined only by a model or interface. They need clear boundaries, reproducible checks, and an honest account of what the evidence supports.</p>
+      <p>When I design a multi-agent workflow, I ask what mistake could survive every automated check. That becomes a test case.</p>
     </div>
     <div class="method-grid">
       <article class="method">
         <span class="method-number">01</span>
-        <h3>Make the state visible</h3>
-        <p>Structure inputs, decisions, and traces so a result can be inspected instead of merely trusted.</p>
+        <h3>Define the handoff</h3>
+        <p>I separate drafting, review and approval. A reviewer needs the original source as well as the draft to spot a claim the source never made.</p>
       </article>
       <article class="method">
         <span class="method-number">02</span>
-        <h3>Test the failure path</h3>
-        <p>Evaluate blocked actions, recovery, stale data, and edge cases—not only the clean happy path.</p>
+        <h3>Try to break the answer</h3>
+        <p>I score outputs against a rubric and compare models’ judgments with the source. Agreement can hide a shared mistake.</p>
       </article>
       <article class="method">
         <span class="method-number">03</span>
-        <h3>State the boundary</h3>
-        <p>Separate measured outcomes from inference, archived results from reruns, and prototypes from production systems.</p>
+        <h3>Replay the failure</h3>
+        <p>I rerun old failure cases and check the result a person sees. <a class="text-link" href="{{ '/work/#workflow' | relative_url }}">How I compare reviews →</a></p>
       </article>
     </div>
   </div>
@@ -132,8 +149,8 @@ body_class: home
     <div class="experience-list">
       <article class="experience-row">
         <time datetime="2026-01">2026—Present</time>
-        <h3>AI Agent Systems Research Collaboration with UConn Researchers</h3>
-        <p>Research and engineering for reliable tool-using agents, runtime intervention, evaluation, and closed-loop recovery.</p>
+        <h3>Agent research with UConn collaborators</h3>
+        <p>Co-developed a Python benchmark and a trace-replay evaluation to study how agents handle interventions.</p>
       </article>
       <article class="experience-row">
         <time datetime="2025-08">2025—Present</time>
@@ -148,7 +165,7 @@ body_class: home
       <article class="experience-row">
         <time datetime="2024-05">2024</time>
         <h3>GBCS — SkyIT Services</h3>
-        <p>Backend Developer Intern contributing to the delivery and release of the Voop application for a client, REST APIs, and a Firebase-to-MySQL migration.</p>
+        <p>Built and tested REST APIs, supported a Firebase-to-MySQL migration, and helped ship a client application as a backend intern.</p>
       </article>
     </div>
     <p style="margin-top: 28px;"><a class="text-link" href="{{ '/about/' | relative_url }}">More about my path <span aria-hidden="true">→</span></a></p>
@@ -159,11 +176,11 @@ body_class: home
   <div class="shell">
     <div class="cta-band">
       <p class="eyebrow">Let’s connect</p>
-      <h2>Interested in reliable AI and useful data systems?</h2>
+      <h2>Working on an AI product people need to trust?</h2>
       <p>I’m open to conversations about agent research, applied AI, data engineering, and systems work.</p>
       <div class="hero-actions">
         <a class="button" href="mailto:azserein1016@outlook.com">Email me</a>
-        <a class="button secondary" href="https://www.linkedin.com/in/az-serein" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a class="button secondary" href="https://www.linkedin.com/in/az-serein" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a>
       </div>
     </div>
   </div>

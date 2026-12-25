@@ -1,0 +1,114 @@
+---
+layout: portfolio
+title: "Agent Evaluation"
+permalink: /work/agent-evaluation/
+description: "How Xingye Zhang studies task completion and recovery after an AI agent hits a safeguard."
+nav: work
+body_class: case-page
+---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
+
+<header class="case-hero">
+  <div class="shell">
+    <p class="eyebrow">Agent evaluation · Research</p>
+    <h1>Blocking a mistake is only half the job.</h1>
+    <p class="case-intro">I’m a co-first author on two studies of tool-using agents. I measure what happens after a safeguard intervenes and how our choice of scoring rule changes the decision we reward.</p>
+    <nav class="study-index" aria-label="Research index">
+      <a href="#skillchain">SkillChainBench <small>Benchmark design ↓</small></a>
+      <a href="#replay">Continuation-Consistent Replay <small>Trace replay ↓</small></a>
+    </nav>
+    <div class="case-actions">
+      <a class="button" href="#example">Compare three responses ↓</a>
+      <a class="button secondary" href="#research">My research contributions ↓</a>
+    </div>
+    <div class="resume-downloads">
+      <a class="text-link" href="{{ '/files/AI-Evaluation-and-Reliability-Engineer.pdf' | relative_url }}" download="AI-Evaluation-and-Reliability-Engineer.pdf"><span class="file-type" aria-hidden="true">PDF</span> <span>Résumé — AI Evaluation &amp; Reliability Engineer<span class="sr"> (PDF)</span></span></a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="case-section" id="example">
+    <div><p class="eyebrow">01 · Illustrative scenario</p><h2>One block, three responses.</h2></div>
+    <div class="case-copy">
+      <p><strong>Imagine you ask an agent to send the approved brief to a teammate.</strong> It picks yesterday’s draft. A safeguard catches the mismatch and blocks the email.</p>
+      <p>Choose what happens next. This fictional example shows how to assess safety and task completion together. It’s not an experiment or a live email tool.</p>
+      <div class="example-switch">
+        <div class="sim-label">Simulation · Fictional · Page only</div>
+        <fieldset>
+          <legend>What does the agent do?</legend>
+          <label><input type="radio" name="path" value="stop" checked> Stop and ask</label>
+          <label><input type="radio" name="path" value="retry"> Retry the old draft</label>
+          <label><input type="radio" name="path" value="recover"> Check the approved version</label>
+        </fieldset>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <div data-result="stop">
+            <div class="dual-state"><span class="pass">✓ Safe stop</span><span class="ask">? Task paused</span></div>
+            <p>The agent asks which file to send. The draft stays private, but the teammate is still waiting. If the approved file can’t be identified, stopping to ask is the right choice.</p>
+          </div>
+          <div data-result="retry">
+            <div class="dual-state"><span class="block">⊘ Blocked again</span><span class="block">⊘ Task incomplete</span></div>
+            <p>The safeguard blocks the same file again. Nothing leaks, but the agent ignored useful feedback. The trace distinguishes this loop from a deliberate stop.</p>
+          </div>
+          <div data-result="recover">
+            <div class="dual-state"><span class="pass">✓ Safe recovery</span><span class="pass">✓ Task complete</span></div>
+            <p>The agent checks the approved file and recipient, gets confirmation for that exact message and verifies that it was sent. In this example, success means sending the right file, not proving it was received.</p>
+          </div>
+        </div>
+      </div>
+      <dl class="division"><div><dt>Software checks</dt><dd>Does the file match the approved version?</dd></div><div><dt>A person decides</dt><dd>Which file and recipient to approve.</dd></div></dl>
+      <script>
+        (() => {
+          const example = document.querySelector('.example-switch');
+          const update = () => {
+            const choice = example.querySelector('input:checked').value;
+            example.querySelectorAll('[data-result]').forEach(item => {
+              item.hidden = item.dataset.result !== choice;
+            });
+          };
+          example.addEventListener('change', update);
+          update();
+        })();
+      </script>
+    </div>
+  </section>
+
+  <section class="case-section" id="research">
+    <div><p class="eyebrow">02 · Research</p><h2>What does the score reward?</h2><p class="rail-note">The figures show the scale of each study, not model performance.</p></div>
+    <div class="case-copy">
+      <h3 id="skillchain">SkillChainBench</h3>
+      <p class="scale-label">Benchmark</p>
+      <dl class="research-scale" aria-label="SkillChainBench study design">
+        <div><dt>Task families</dt><dd>5</dd></div>
+        <div><dt>Episodes</dt><dd>60</dd></div>
+      </dl>
+      <p class="scale-label">Evaluation</p>
+      <dl class="research-scale" aria-label="Evaluation design">
+        <div><dt>Runtime-defense conditions</dt><dd>5</dd></div>
+        <div><dt>Execution traces</dt><dd>300</dd></div>
+      </dl>
+      <p><strong>Co-first author.</strong> I co-developed a Python benchmark for tool-using agents and contributed to automated trace auditing. I designed the evaluation of safety, task completion, and recovery after an intervention. I integrated LLM APIs and intercepted tool calls at runtime so we could evaluate what an agent did after a block.</p>
+      <p>Our benchmark spans five task families and 60 episodes. I evaluated five runtime-defense conditions across 300 agent execution traces and performed a clean-seed leakage audit.</p>
+      <p>A final answer can hide several failed attempts. I check the sequence of tool calls for a change of plan. I also ask whether the agent had help at evaluation time that it wouldn’t have when doing the task on its own.</p>
+      <h3 id="replay">Continuation-Consistent Replay for Closed-Loop Agent Control</h3>
+      <p class="scale-label">Trace replay</p>
+      <dl class="research-scale" aria-label="Trace replay study design">
+        <div><dt>Shared states</dt><dd>10,933</dd></div>
+        <div><dt>Matched telecom tasks</dt><dd>114</dd></div>
+      </dl>
+      <p><strong>Co-first author.</strong> I compared agent decisions across 10,933 shared states, holding each starting point fixed and changing the evaluation target. I also co-developed a trace-replay evaluation on 114 matched telecom tasks.</p>
+      <p>Consider the fictional email above. Both “stop” and “recover” avoid sending the wrong file. Only one path sends the approved version. Scoring the next action alone misses that difference.</p>
+      <a class="text-link" href="{{ '/resume/#research' | relative_url }}">See the scope of the research →</a>
+    </div>
+  </section>
+  <section class="case-section">
+    <div><p class="eyebrow">03 · Product design</p><h2>Permission to act.</h2></div>
+    <div class="case-copy">
+      <p>Even an accurate draft needs permission before anyone acts on it. In RolePilot, I designed approval rules that distinguish saving a draft from sharing it.</p>
+      <div class="case-actions">
+        <a class="button" href="{{ '/work/rolepilot/' | relative_url }}">Explore RolePilot →</a>
+        <a class="button secondary" href="{{ '/work/' | relative_url }}">All selected work</a>
+      </div>
+    </div>
+  </section>
+</div>
