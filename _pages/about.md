@@ -134,6 +134,10 @@ body_class: home
         <p>I rerun past failures after a change. For RolePilot, I test whether revising an approved draft makes the software ask again. <a class="text-link" href="{{ '/work/#workflow' | relative_url }}">How I compare reviews →</a></p>
       </article>
     </div>
+    <div class="case-actions">
+      <a class="button" href="{{ '/work/multi-agent-architecture/' | relative_url }}">Explore the multi-agent architecture →</a>
+      <a class="text-link" href="{{ '/work/multi-agent-architecture/#checks' | relative_url }}">Run 16 handoff checks →</a>
+    </div>
   </div>
 </section>
 

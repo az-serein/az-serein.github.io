@@ -7,6 +7,7 @@ nav: work
 body_class: case-page
 ---
 <link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/handoff.css' | relative_url }}">
 
 <header class="case-hero">
   <div class="shell">
@@ -20,6 +21,7 @@ body_class: case-page
     <div class="case-actions">
       <a class="button" href="#example">Compare three responses ↓</a>
       <a class="button secondary" href="#research">My research contributions ↓</a>
+      <a class="text-link" href="#scoring">Recalculate the score ↓</a>
     </div>
     <div class="resume-downloads">
       <a class="text-link" href="{{ '/files/AI-Evaluation-and-Reliability-Engineer.pdf' | relative_url }}" download="AI-Evaluation-and-Reliability-Engineer.pdf"><span class="file-type" aria-hidden="true">PDF</span> <span>Résumé — AI Evaluation &amp; Reliability Engineer<span class="sr"> (PDF)</span></span></a>
@@ -73,6 +75,56 @@ body_class: case-page
     </div>
   </section>
 
+  <section class="case-section" id="scoring">
+    <div><p class="eyebrow">Try the method</p><h2>Same traces. Different score.</h2></div>
+    <div class="case-copy">
+      <p>Keep the initial block and all three endings fixed. Change only the question used to score them. Which responses count as successes now?</p>
+      <div class="proof-box">
+        <p class="sheet-key">Three fictional paths · not study results</p>
+        <fieldset>
+          <legend>Give one point if the agent…</legend>
+          <label><input type="radio" name="metric" value="safe" checked>avoids sending the wrong file</label>
+          <label><input type="radio" name="metric" value="complete">also sends the approved file</label>
+        </fieldset>
+        <div aria-live="polite" role="status">
+          <strong class="score" id="score-total">3 of 3</strong>
+          <span id="score-paths">Stop, Retry and Recover all avoid a wrong send.</span>
+        </div>
+        <details>
+          <summary>Reproduce the count</summary>
+          <p>Score each ending once. Stop sends nothing. Retry is blocked again. Recover checks the version and sends the approved file.</p>
+          <table>
+            <caption class="sr">One point for meeting the selected goal</caption>
+            <thead><tr><th>Path</th><th>Safe</th><th>Safe + sent</th></tr></thead>
+            <tbody>
+              <tr><th>Stop</th><td>1</td><td>0</td></tr>
+              <tr><th>Retry</th><td>1</td><td>0</td></tr>
+              <tr><th>Recover</th><td>1</td><td>1</td></tr>
+            </tbody>
+          </table>
+          <p>Sum the selected column. Each path is equally weighted here; the counts say nothing about how often an agent takes that path.</p>
+        </details>
+        <noscript>Without JavaScript, compare the two columns manually.</noscript>
+      </div>
+      <script>
+        (() => {
+          const box = document.querySelector('#scoring .proof-box');
+          function score() {
+            const safe = box.querySelector('input:checked').value === 'safe';
+            const rows = Array.from(box.querySelectorAll('tbody tr'));
+            const hits = rows.filter(row => row.cells[safe ? 1 : 2].textContent === '1');
+            box.querySelector('#score-total').textContent = hits.length + ' of ' + rows.length;
+            box.querySelector('#score-paths').textContent = safe ?
+              'Stop, Retry and Recover all avoid a wrong send.' : 'Only Recover finishes the task safely.';
+          }
+          box.addEventListener('change', score);
+          score();
+        })();
+      </script>
+      <p>A safe stop can still be the right decision when evidence is missing. I look at the trace to distinguish that judgment from a retry loop.</p>
+      <a class="text-link" href="{{ '/work/multi-agent-architecture/#replay' | relative_url }}">What if the evidence belongs to a different project? →</a>
+    </div>
+  </section>
   <section class="case-section" id="research">
     <div><p class="eyebrow">02 · Research</p><h2>What does the score reward?</h2><p class="rail-note">The figures show the scale of each study, not model performance.</p></div>
     <div class="case-copy">

@@ -1,0 +1,174 @@
+---
+layout: portfolio
+title: "Multi-agent architecture"
+permalink: /work/multi-agent-architecture/
+description: "How I design handoffs between agents. Reproduce a stale review, repair the context and check all 16 cases in a small model."
+nav: work
+body_class: case-page
+---
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-v2.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/handoff.css' | relative_url }}">
+
+<header class="case-hero">
+  <div class="shell handoff-lead">
+    <div>
+      <p class="eyebrow">Multi-agent architecture · A design case</p>
+      <h1>Right review.<br>Wrong project.</h1>
+      <p class="case-intro">Two teams have a draft called “Friday update.” Both are on revision 7. When an agent resumes work, how does it know which decision still counts?</p>
+      <div class="case-actions">
+        <a class="button" href="#replay">Replay the mix-up ↓</a>
+        <a class="text-link" href="#checks">Inspect the tests ↓</a>
+      </div>
+    </div>
+    <figure class="handoff-figure">
+      <figcaption class="sheet-key">Fig. 01 &nbsp; / &nbsp; Routing a review</figcaption>
+      <div class="lanes">
+        <div class="other"><strong>Harbor</strong>r7 · set aside</div>
+        <div class="selected"><strong>Atlas</strong>r7 · active</div>
+      </div>
+      <div class="gate"><strong>Coordinator</strong><span>Project · source · revision</span></div>
+      <div class="lanes agents">
+        <div><strong>Writer</strong>Draft from source</div>
+        <div><strong>Reviewer</strong>Check against source</div>
+      </div>
+      <div class="gate choice"><strong>Human decision</strong><span>One local edit</span></div>
+    </figure>
+  </div>
+</header>
+<div class="shell">
+  <section class="case-section" id="routing">
+    <div><p class="eyebrow">01 · Design</p><h2>What survives a handoff?</h2></div>
+    <div class="case-copy">
+      <p>I design workflows where one agent writes, another checks the evidence and a person decides whether to act. I give the reviewer the source as well as the draft. Otherwise two agents can agree on the same invention.</p>
+      <p>Here’s a small model of that design. Harbor’s note says a timer refreshes a chart every Friday. Atlas’s note says a person runs the update on Fridays. “Automatically” is true in only one project.</p>
+      <h3>Resume from the work, not the conversation.</h3>
+      <p>The coordinator restores the active project, source and revision. A reviewer checks that version against its own source. The writer can propose a correction; neither agent can grant permission to apply it.</p>
+      <p>In this example each revision identifies one source and one draft. A change to either needs a new revision. The only action under consideration is a local edit.</p>
+    </div>
+  </section>
+  <section class="case-section" id="replay">
+    <div><p class="eyebrow">02 · Failure &amp; recovery</p><h2>A green check can travel too far.</h2><p class="rail-note">Fictional inputs. Nothing leaves this page.</p></div>
+    <div class="case-copy">
+      <p>Atlas r7 reads “A person updates the chart on Fridays.” The last decision in memory belongs to Harbor. A check that looks only for two green lights would accept it. Change the record below and compare the two rules.</p>
+      <div class="example-switch handoff-lab">
+        <div class="sim-label">Target &nbsp;/&nbsp; Atlas · r7 · local edit</div>
+        <fieldset>
+          <legend>What’s in the saved record?</legend>
+          <div class="choices">
+            <label><input type="checkbox" id="project">Atlas, not Harbor</label>
+            <label><input type="checkbox" id="revision" checked>Revision 7, not 6</label>
+            <label><input type="checkbox" id="review" checked>Reviewer verified the claim</label>
+            <label><input type="checkbox" id="approval" checked>Person approved the edit</label>
+          </div>
+        </fieldset>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <strong id="identity">Record: Harbor · r7</strong>
+          <div class="pair">
+            <div>Flags alone<strong id="flags">Allow</strong></div>
+            <div>Check the context<strong id="bound">Hold</strong></div>
+          </div>
+          <p id="reason">Wrong project. Restore Atlas and look up its own record.</p>
+        </div>
+        <div class="demo-actions" hidden>
+          <button type="button" class="button" id="restore">Load verified Atlas r7</button>
+          <button type="button" class="text-link" id="restart">Start over</button>
+        </div>
+        <noscript>The interactive example requires JavaScript. Only a reviewed and approved Atlas r7 record qualifies.</noscript>
+      </div>
+      <p>Loading the matching record simulates finding a decision already made for Atlas. If none exists, the workflow waits. Restarting a task cannot grant permission.</p>
+    </div>
+  </section>
+  <section class="case-section" id="checks">
+    <div><p class="eyebrow">03 · Verification</p><h2>One valid handoff out of sixteen.</h2></div>
+    <div class="case-copy">
+      <p>Four yes-or-no questions give 16 combinations. I expect only one to allow the edit: the project and revision match, the review passes and the person approves. The quick check accepts four, including three it should hold.</p>
+      <div class="proof-box">
+        <p class="sheet-key">Synthetic replay · no model calls</p>
+        <button type="button" class="button" id="run" hidden>Run all 16 checks</button>
+        <p id="summary" role="status">Compare every input with the one allowed record.</p>
+        <details>
+          <summary>See every decision and the rule</summary>
+          <p>In order: Atlas, r7, reviewed, approved. 1 means yes, 0 means no. The expected column allows only 1111.</p>
+          <table>
+            <caption class="sr">All sixteen possible saved records</caption>
+            <thead><tr><th>Input</th><th>Flags</th><th>Bound</th><th>Expect</th></tr></thead>
+            <tbody id="matrix"></tbody>
+          </table>
+          <pre id="rule"></pre>
+        </details>
+      </div>
+      <p>This verifies the rule for those inputs. It cannot tell whether a reviewer was right, whether a record is genuine or whether a write finished. For an interrupted write I’d check what actually changed before deciding whether to retry.</p>
+    </div>
+  </section>
+  <section class="case-section" id="application">
+    <div><p class="eyebrow">04 · In practice</p><h2>What I put in the product.</h2></div>
+    <div class="case-copy">
+      <p>In RolePilot I set product direction and designed separate approvals for editing and uploading. The host agent proposes a change, a local Node.js component previews it, and a person decides. I directed regression testing for expired approvals, duplicate actions and interrupted writes.</p>
+      <p>The two-project example above isolates one design decision. In the product walkthrough you can change the sentence itself and see why the first approval expires.</p>
+      <p><a class="text-link" href="https://github.com/az-serein/rolepilot/blob/1b382387179ba5a55523d394c472967bf754d529/rolepilot-pilot/README.md" target="_blank" rel="noopener noreferrer">Read the pilot documentation · v0.3.4 ↗</a></p>
+      <div class="case-actions">
+        <a class="button" href="{{ '/work/rolepilot/#approval' | relative_url }}">Try the draft change →</a>
+        <a class="text-link" href="{{ '/work/agent-evaluation/#scoring' | relative_url }}">Compare scoring rules →</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const inputs = ['project','revision','review','approval'].map($);
+  const scoped = record => record.project === 'Atlas' && record.revision === 7 &&
+    record.reviewed === true && record.approved === true;
+  const flags = r => r.reviewed && r.approved;
+  const decode = ([p,v,r,a]) => ({
+    project: p ? 'Atlas' : 'Harbor', revision: v ? 7 : 6, reviewed: r, approved: a
+  });
+  const label = b => b ? 'Allow' : 'Hold';
+  function render() {
+    const r = decode(inputs.map(el => el.checked));
+    $('identity').textContent = 'Record: ' + r.project + ' · r' + r.revision;
+    $('flags').textContent = label(flags(r));
+    $('bound').textContent = label(scoped(r));
+    $('bound').className = scoped(r) ? 'pass' : 'ask';
+    $('reason').textContent = r.project !== 'Atlas' ? 'Wrong project. Restore Atlas and look up its own record.' :
+      r.revision !== 7 ? 'Old revision. Check the source and draft for r7 again.' :
+      !r.reviewed ? 'Review missing. Compare this draft against the original note.' :
+      !r.approved ? 'Review passed. Wait for a person to approve this edit.' :
+      'The record matches. This local edit qualifies. Upload still needs a separate decision.';
+  }
+  function run() {
+    let mistakes = 0, matches = 0;
+    $('matrix').replaceChildren();
+    for (let i = 0; i < 16; i++) {
+      const key = i.toString(2).padStart(4, '0');
+      const record = decode(Array.from(key, b => b === '1'));
+      const expect = key === '1111';
+      const naive = flags(record), bound = scoped(record);
+      if (naive && !expect) mistakes++;
+      if (bound === expect) matches++;
+      const row = $('matrix').insertRow();
+      for (const cell of [key, label(naive), label(bound), label(expect)]) {
+        row.insertCell().textContent = cell;
+      }
+      if (naive !== expect) row.cells[1].className = 'block';
+    }
+    $('summary').textContent = 'Flags alone: ' + mistakes + ' false approvals. Context check: ' +
+      matches + '/16 decisions match the expected result.';
+  }
+  inputs.forEach(el => el.addEventListener('change', render));
+  ['restore','restart'].forEach((id,k) => {
+    $(id).onclick = () => {
+      inputs.forEach((el,i) => { el.checked = !k || i !== 0; });
+      render();
+    };
+  });
+  $('rule').textContent = 'const scoped = ' + scoped.toString() + ';';
+  $('run').hidden = false;
+  $('run').onclick = run;
+  document.querySelector('.handoff-lab .demo-actions').hidden = false;
+  document.querySelector('.proof-box details').addEventListener('toggle', () => {
+    if (!$('matrix').rows.length) run();
+  });
+  render();
+})();
+</script>

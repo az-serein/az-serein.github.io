@@ -1,0 +1,61 @@
+.handoff-lead {
+  display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,74px);align-items:center;
+}
+.handoff-lead > * {min-width:0}
+.handoff-figure {
+  --gap:28px; margin:0;padding:clamp(16px,2.3vw,32px);
+  background:var(--raised);border:1px solid var(--stroke);border-radius:6px;
+  text-align:center;font-size:1rem;line-height:1.4;
+}
+.handoff-figure figcaption {justify-content:center;margin-bottom:22px}
+.handoff-figure strong {display:block;font-size:1rem}
+.handoff-figure .lanes {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.handoff-figure .lanes > div,.handoff-figure .gate {
+  padding:12px 5px;border:1px solid var(--control);border-radius:4px;
+  font-size:.93rem;position:relative;
+}
+.handoff-figure .lanes .other {border-style:dashed;color:var(--secondary)}
+.handoff-figure .lanes .selected,.handoff-figure .gate.choice {
+  color:#15543c;background:#ecf4ed;border-color:var(--ok)
+}
+.handoff-figure .gate {margin-top:var(--gap);background:#191c20;color:var(--sheet)}
+.handoff-figure .agents {margin-top:var(--gap)}
+.handoff-figure .selected::after,.handoff-figure .agents > div::before,
+.handoff-figure .agents > div::after {
+  content:'↓';position:absolute;left:50%;top:100%;height:var(--gap);line-height:var(--gap);
+  color:var(--text);font:normal 20px/var(--gap) system-ui;transform:translateX(-50%)
+}
+.handoff-figure .agents > div::before {top:auto;bottom:100%}
+.handoff-lab .choices,.handoff-lab .pair {display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.handoff-lab .choices input {accent-color:#8ad6b4}
+.handoff-lab .pair {margin-top:18px}
+.handoff-lab .pair div {border-top:1px solid #5c6167;padding:12px 0;color:#c8cbd1}
+.handoff-lab .pair strong {display:block;font:500 1.75rem/1.2 var(--serif);margin-top:4px}
+.handoff-lab .pair #flags {color:var(--sheet)}
+.handoff-lab .demo-actions button,.proof-box .button {cursor:pointer}
+.proof-box {border:1px solid var(--stroke);background:var(--raised);border-radius:6px;margin:22px 0;padding:clamp(14px,2.4vw,28px)}
+.proof-box summary {display:list-item;cursor:pointer;padding:12px 0;font-weight:600;line-height:1.4}
+.proof-box details {border-top:1px solid var(--stroke);margin-top:18px}
+.proof-box pre {white-space:pre-wrap;overflow-wrap:anywhere;font:500 .9rem/1.55 var(--mono);margin-bottom:0}
+.proof-box table {width:100%;border-collapse:collapse;table-layout:fixed;font:500 .92rem/1.5 var(--mono)}
+.proof-box :is(td,th) {padding:7px 1px;border-bottom:1px solid var(--line);text-align:left}
+.proof-box .block {font-weight:bold;text-decoration:underline}
+.proof-box button[hidden],.handoff-lab [hidden] {display:none}
+.proof-box .sheet-key {margin-bottom:18px}
+.proof-box .score {display:block;font:500 clamp(2rem,4vw,3.25rem)/1.2 var(--serif);color:var(--text);margin:12px 0}
+.proof-box :is(legend,label) {display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:550}
+.proof-box fieldset {padding:0;margin:0;border:none;min-width:0}
+.proof-box label {min-height:44px;cursor:pointer}
+.proof-box input {width:18px;height:18px;accent-color:var(--text);flex-shrink:0}
+.proof-box summary:focus-visible,.proof-box label:focus-within {outline:2px solid var(--text);outline-offset:2px}
+@media(max-width:980px){
+  .handoff-lead {grid-template-columns:minmax(0,1fr)}
+  .handoff-figure {max-width:540px;width:100%}
+}
+@media(max-width:620px){
+  .handoff-lab .choices {grid-template-columns:1fr}
+  .handoff-lab .demo-actions {align-items:stretch;flex-direction:column}
+  .handoff-lab .demo-actions button {justify-content:center}
+  .proof-box table {font-size:.82rem}
+  .handoff-figure .lanes {gap:8px}
+}
