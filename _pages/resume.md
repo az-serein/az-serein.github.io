@@ -61,9 +61,9 @@ body_class: resume-page
         <p class="meta">Research and Engineering Contributor · January 2026—Present</p>
         <ul>
           <li>Co-first author of <em>SkillChainBench</em> and <em>Continuation-Consistent Replay for Closed-Loop Agent Control</em>. <a class="text-link" href="{{ '/work/agent-evaluation/#research' | relative_url }}">Research and contributions →</a></li>
-          <li>Co-developed a reproducible Python evaluation pipeline and a 60-episode benchmark across five task families. Designed checks for safety, task completion, structured feedback after a block and recovery.</li>
-          <li>Integrated LLM APIs and runtime tool-call interception. Evaluated five runtime-defense conditions across 300 agent execution traces, performed a clean-seed leakage audit and contributed to automated trace auditing.</li>
-          <li>Compared agent decisions across 10,933 shared states and co-developed a closed-loop trace-replay evaluation on 114 matched telecom tasks.</li>
+          <li><strong>SkillChainBench.</strong> Co-developed a Python evaluation pipeline and a benchmark for tool-using agents spanning 60 episodes in five task families. Designed checks for safety, task completion, feedback after a block and recovery.</li>
+          <li>Integrated LLM APIs and runtime tool-call interception. Evaluated five runtime-defense conditions and analyzed 300 execution traces. Performed a clean-seed leakage audit and contributed to automated trace auditing.</li>
+          <li><strong>Continuation-Consistent Replay.</strong> Compared decisions across 10,933 shared states by changing the evaluation target while holding each starting point fixed. Co-developed a separate closed-loop replay evaluation on 114 matched telecom tasks.</li>
         </ul>
 
         <h3>University of Connecticut, Department of Statistics</h3>
@@ -93,7 +93,7 @@ body_class: resume-page
       <section class="resume-entry">
         <h2>Selected Projects</h2>
         <h3><a class="text-link" href="{{ '/work/rolepilot/' | relative_url }}">RolePilot →</a></h3>
-        <p>Set product direction and guided AI-assisted development of a job-search toolkit. Designed approval controls for local edits and uploads, and directed regression testing for expired approvals, duplicate actions and interrupted writes.</p>
+        <p>Set product direction and guided AI-assisted development. Designed separate approvals for local edits and uploads. An agent proposes an edit, a local Node.js component previews it, and each revision needs fresh approval. Directed regression testing for expired approvals, duplicate actions and interrupted writes.</p>
         <h3><a class="text-link" href="{{ '/work/#workflow' | relative_url }}">Agent workflow evaluation →</a></h3>
         <p>Designed multi-agent workflows with structured checks, human review and failure recovery. Directed a controlled comparison of review strategies on synthetic tasks, using a model judge, a rubric and token usage to assess tradeoffs.</p>
         <h3><a class="text-link" href="{{ '/work/#career-operations' | relative_url }}">Career-Ops extension →</a></h3>

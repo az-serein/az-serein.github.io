@@ -31,8 +31,8 @@ body_class: work-page
       <div>
         <div class="card-kicker"><span>Agent evaluation · Research</span><span class="card-number">01</span></div>
         <h2>Two ways to evaluate an agent</h2>
-        <p><strong class="work-verb">Co-developed</strong>I’m a co-first author on two studies with UConn collaborators. For SkillChainBench, I co-developed a Python benchmark and designed checks for safety, task completion and recovery across 60 episodes in five task families.</p>
-        <p>For the second study, I compared decisions from the same starting point. Changing what counts as success can change which action looks best.</p>
+        <p><strong class="work-verb">Co-developed</strong>I’m a co-first author on two studies with UConn collaborators. For <a class="text-link" href="{{ '/work/agent-evaluation/#skillchain' | relative_url }}">SkillChainBench</a>, I co-developed a Python benchmark and designed checks for safety, task completion and recovery after a block. I analyzed 300 execution traces across five runtime-defense conditions.</p>
+        <p>For <a class="text-link" href="{{ '/work/agent-evaluation/#replay' | relative_url }}">Continuation-Consistent Replay</a>, I held each starting point fixed and changed what counted as success. I compared decisions across 10,933 shared states and co-developed a separate replay evaluation on 114 matched telecom tasks.</p>
         <a class="text-link" href="{{ '/work/agent-evaluation/' | relative_url }}">Compare three responses →</a>
       </div>
       <div class="card-meta"><span>Python</span><span>Benchmark design</span><span>Trace analysis</span></div>
@@ -42,7 +42,7 @@ body_class: work-page
       <div>
         <div class="card-kicker"><span>AI product · Agent controls</span><span class="card-number">02</span></div>
         <h2>RolePilot</h2>
-        <p><strong class="work-verb">Directed</strong>I set product direction and guided AI-assisted development of this job-search toolkit. I designed the handoff: the host agent drafts, local software checks and previews the edit, and the person approves the exact change.</p>
+        <p><strong class="work-verb">Directed</strong>I set product direction and guided AI-assisted development of this job-search toolkit. I designed the handoff: the host agent proposes an edit, a local Node.js component previews the file changes, and the person decides whether to approve that exact edit.</p>
         <p>I directed reliability testing around that boundary. A revised proposal needs fresh approval. Uploading a file is a separate decision.</p>
         <p class="related">Related work: <a class="text-link" href="#career-operations">Career-Ops extension →</a></p>
         <a class="text-link" href="{{ '/work/rolepilot/' | relative_url }}">Try the approval example →</a>

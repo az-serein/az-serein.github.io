@@ -75,7 +75,7 @@ body_class: home
         <div>
           <div class="card-kicker"><span>AI product · Agent controls</span></div>
           <h3>RolePilot</h3>
-          <p class="card-description">I guided AI-assisted development and directed reliability testing for an AI job-search toolkit. If a draft changes after you approve it, the revised draft needs a new decision.</p>
+          <p class="card-description">I designed a rule for this AI job-search toolkit: approval belongs to one draft. Change a sentence and you need a fresh decision. Uploading the file takes separate permission.</p>
           <div class="edit-sample"><span class="sheet-key">Fictional revision</span><br>I wrote a script <ins>and ran it weekly</ins> to flag missing rows.<br><span class="ask">? New approval required</span></div>
         </div>
         <p><strong>Try changing a draft →</strong></p>
@@ -113,25 +113,25 @@ body_class: home
     <div class="section-head">
       <div>
         <p class="eyebrow">In practice</p>
-        <h2>How I test a change.</h2>
+        <h2>What if two agents agree on the same mistake?</h2>
       </div>
-      <p>When I design a multi-agent workflow, I ask what mistake could survive every automated check. That becomes a test case.</p>
+      <p>In a multi-agent workflow, a writer and a reviewer can both miss an invented claim. I design the handoffs so a person can check the evidence before approving a change.</p>
     </div>
     <div class="method-grid">
       <article class="method">
         <span class="method-number">01</span>
-        <h3>Define the handoff</h3>
-        <p>I separate drafting, review and approval. A reviewer needs the original source as well as the draft to spot a claim the source never made.</p>
+        <h3>Give the reviewer the source</h3>
+        <p>One agent drafts. A second checks the draft against the original note. If the note says “every Friday,” it supports “weekly.” Does it support “automatically”?</p>
       </article>
       <article class="method">
         <span class="method-number">02</span>
-        <h3>Try to break the answer</h3>
-        <p>I score outputs against a rubric and compare models’ judgments with the source. Agreement can hide a shared mistake.</p>
+        <h3>Check the claim</h3>
+        <p>No. A person could have run the script every Friday. I use a rubric to compare the models’ judgments with the evidence. <a class="text-link" href="{{ '/work/rolepilot/#example' | relative_url }}">Read the fictional example →</a></p>
       </article>
       <article class="method">
         <span class="method-number">03</span>
         <h3>Replay the failure</h3>
-        <p>I rerun old failure cases and check the result a person sees. <a class="text-link" href="{{ '/work/#workflow' | relative_url }}">How I compare reviews →</a></p>
+        <p>I rerun past failures after a change. For RolePilot, I test whether revising an approved draft makes the software ask again. <a class="text-link" href="{{ '/work/#workflow' | relative_url }}">How I compare reviews →</a></p>
       </article>
     </div>
   </div>

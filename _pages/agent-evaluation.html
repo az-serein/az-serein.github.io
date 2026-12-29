@@ -88,7 +88,7 @@ body_class: case-page
         <div><dt>Execution traces</dt><dd>300</dd></div>
       </dl>
       <p><strong>Co-first author.</strong> I co-developed a Python benchmark for tool-using agents and contributed to automated trace auditing. I designed the evaluation of safety, task completion, and recovery after an intervention. I integrated LLM APIs and intercepted tool calls at runtime so we could evaluate what an agent did after a block.</p>
-      <p>Our benchmark spans five task families and 60 episodes. I evaluated five runtime-defense conditions across 300 agent execution traces and performed a clean-seed leakage audit.</p>
+      <p>Across 60 episodes in five task families, I evaluated five runtime-defense conditions. I analyzed 300 execution traces and performed a clean-seed leakage audit.</p>
       <p>A final answer can hide several failed attempts. I check the sequence of tool calls for a change of plan. I also ask whether the agent had help at evaluation time that it wouldn’t have when doing the task on its own.</p>
       <h3 id="replay">Continuation-Consistent Replay for Closed-Loop Agent Control</h3>
       <p class="scale-label">Trace replay</p>
@@ -96,7 +96,7 @@ body_class: case-page
         <div><dt>Shared states</dt><dd>10,933</dd></div>
         <div><dt>Matched telecom tasks</dt><dd>114</dd></div>
       </dl>
-      <p><strong>Co-first author.</strong> I compared agent decisions across 10,933 shared states, holding each starting point fixed and changing the evaluation target. I also co-developed a trace-replay evaluation on 114 matched telecom tasks.</p>
+      <p><strong>Co-first author.</strong> I compared agent decisions across 10,933 shared states. At each state, I held the starting point fixed and changed the evaluation target. In a separate test, I co-developed a trace-replay evaluation on 114 matched telecom tasks.</p>
       <p>Consider the fictional email above. Both “stop” and “recover” avoid sending the wrong file. Only one path sends the approved version. Scoring the next action alone misses that difference.</p>
       <a class="text-link" href="{{ '/resume/#research' | relative_url }}">See the scope of the research →</a>
     </div>
